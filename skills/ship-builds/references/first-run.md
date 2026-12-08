@@ -18,6 +18,7 @@ If `scripts/doctor.sh` reported `missing asc-auth`, follow the asc-auth section 
 | version | `CFBundleShortVersionString`, or `version` in the app config |
 | validate | package.json scripts: `validate`, else `check`, else `typecheck` and `test` |
 | groups | `asc testflight groups list --app <appId> --output json` |
+| ios.builder, ios.easProfile | `eas` with the build profile testers install when `eas.json` has `"appVersionSource": "remote"` and a submit profile of that name with `ios.ascAppId`; else `local` and null |
 | signing | `automatic` if an archive signs without help, else `manual` (see `signing.md`) |
 | ios.account | `DEVELOPMENT_TEAM` in the pbxproj or `ios.appleTeamId`, plus the team name from the signing identity |
 | ios.prebuildEnv | env vars the app config reads to switch bundle id, `owner` or project id, when it has more than one identity |
@@ -37,12 +38,14 @@ One `AskUserQuestion` call with only the questions detection could not settle, r
 1. Platforms: iOS and Android / iOS only / Android only.
 2. Beta groups (multiSelect). List external groups first. Internal groups with all-builds access
    get every build anyway. Say that external groups wait on Apple's beta review.
-3. Android output: EAS build auto-submitted to Google Play (recommended for an Expo app with a
+3. iOS build: on this Mac / on EAS, auto-submitted to App Store Connect. Ask only when detection
+   found an EAS-ready profile. Recommend the one the repo release doc uses.
+4. Android output: EAS build auto-submitted to Google Play (recommended for an Expo app with a
    `submit` profile) / EAS build only / APK in ~/Downloads / APK in another folder / AAB. For EAS,
    ask which account and profile when `eas whoami` lists several.
-4. Accounts, when they differ by platform: which Apple team ships iOS and which Expo owner
+5. Accounts, when they differ by platform: which Apple team ships iOS and which Expo owner
    ships Android.
-5. Notes: show the draft and upload unless I edit it / wait for my OK / no notes.
+6. Notes: show the draft and upload unless I edit it / wait for my OK / no notes.
 
 For an OTA run, `references/ota.md` asks its own questions (target builds, uncommitted work, source
 maps) and saves `ota.sentry`. Leave `ota.sentry` null here.

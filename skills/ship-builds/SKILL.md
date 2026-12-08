@@ -1,6 +1,6 @@
 ---
 name: ship-builds
-description: Use when asked for a TestFlight build, a test build or APK for testers, or an OTA (EAS Update) push to installed builds of a React Native or Expo app. Builds iOS locally and Android locally or on EAS, uploads with What to Test notes and invites beta groups, or publishes an OTA to the exact runtime the installed build reports. Not for EAS iOS builds or App Store releases; use eas-app-stores.
+description: Use when asked for a TestFlight build, a test build or APK for testers, or an OTA (EAS Update) push to installed builds of a React Native or Expo app. Builds iOS locally or on EAS and Android locally or on EAS, sets What to Test notes and invites beta groups, or publishes an OTA to the exact runtime the installed build reports. Not for App Store releases; use eas-app-stores.
 argument-hint: "platforms, groups or notes to override for this run"
 ---
 
@@ -13,6 +13,9 @@ message in `references/troubleshooting.md`. `<scratch>` is one `mktemp -d` direc
 
 If the request is an OTA or JS-only update, run steps 0 and 1 and the validate check in step 2, then
 follow `references/ota.md` instead of the rest.
+
+When `ios.builder` is `eas`, or the request asks for an EAS or cloud iOS build, read
+`references/eas-ios.md` before step 2. It replaces the iOS parts of steps 2.3, 4, 5 and 7.
 
 ## 0. Check tools
 
@@ -32,7 +35,7 @@ this request overrides the config for this run only.
 
 `ios.account` (the Apple team) and `android.eas.owner` (the Expo account) can differ. Ship only to
 accounts the config or this request names, and confirm with `eas whoami` that the Expo login can
-reach `android.eas.owner`.
+reach `android.eas.owner`, and the app config's `owner` when iOS builds on EAS.
 
 **Done when** the config exists and every field this run needs is filled.
 
@@ -99,7 +102,7 @@ known issues, one `Please check:` line, near 1200 characters. Run `unslop` on it
 
 ```bash
 BUILD_ID=$(scripts/upload-ios.sh <appId> <version> <scheme> <N> <scratch>/notes.txt <locale> [exportOptions])
-asc builds add-groups --build-id "$BUILD_ID" --group <groupIds> [--submit --confirm]   # --submit if any group is external
+scripts/invite-groups.sh <appId> "$BUILD_ID" <groupIds...>   # skips all-builds internal groups; submits for review if any is external
 asc builds groups list --build-id "$BUILD_ID" --output table
 git rev-parse -q --verify "refs/tags/<tagPrefix><N>" >/dev/null || git tag <tagPrefix><N> <commit>
 ```
@@ -139,8 +142,9 @@ Reply with this list, quoting the values the scripts and `asc` printed:
 - Perf: the compare PASS/FAIL line and every REGRESSED row, or why the step was skipped
 - Resume: the `resume` line, and every `warn` line resume-state printed
 - Accounts: the Apple team and the Expo owner each platform shipped to
-- iOS: build N, the `processing` state upload-ios printed, the runtime ota-runtime printed, and
-  groups (external ones wait on beta review)
+- iOS: build N, the `processing` state upload-ios printed, the runtime (from ota-runtime, or from
+  wait-eas-ios for EAS), and each group line and the beta review state invite-groups printed. For
+  EAS: build id and submission URL
 - Android: path, size, versionCode, signer. Debug-signed means sideload only, not Play. For EAS:
   account, project, profile, build id, status, artifact URL, and the submission's status, track
   and release status

@@ -38,9 +38,15 @@ if [ "$platform" = ota ]; then
 fi
 
 if [ "$platform" = ios ] || [ "$platform" = both ]; then
-  report xcode "xcodebuild -version"
+  if [ -f "$cfg" ] && command -v jq >/dev/null && [ "$(jq -r '.ios.builder // "local"' "$cfg")" = eas ]; then
+    report eas-cli "npx --no-install eas-cli --version 2>/dev/null || eas --version"
+    if npx --no-install eas-cli whoami >/dev/null 2>&1; then echo "ok eas-login $(npx --no-install eas-cli whoami 2>/dev/null | head -1)"
+    else echo "missing eas-login, see references/setup.md#eas-login"; missing=1; fi
+  else
+    report xcode "xcodebuild -version"
+    if [ -f ios/Podfile ]; then report cocoapods "pod --version"; fi
+  fi
   report asc "asc --version"
-  if [ -f ios/Podfile ]; then report cocoapods "pod --version"; fi
   if command -v asc >/dev/null; then
     if asc auth status >/dev/null 2>&1; then echo "ok asc-auth logged in"
     else echo "missing asc-auth, see references/setup.md#asc-auth"; missing=1; fi
