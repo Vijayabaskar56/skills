@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Use when the user says "full send". Takes a change all the way to a merged PR with nobody watching: finishes it, proves it, reviews it with sol-loop, files it, babysits it and merges it. Not for stopping with the PR ready for the user to merge; use full-stop.
+description: 'Use when the user says "full send". Takes a change all the way to a merged PR with nobody watching: finishes it, proves it, reviews it with sol-loop, files it, babysits it and merges it. Not for stopping with the PR ready for the user to merge; use full-stop.'
 ---
 
 # Full Send
