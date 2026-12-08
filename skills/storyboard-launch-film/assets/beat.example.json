@@ -1,0 +1,52 @@
+{
+  "beat": "01",
+  "title": "The pile",
+  "start": 0,
+  "end": 180,
+  "exit": "The viewer knows these are one studio's saves, and is following the typeface card.",
+  "in": { "subject": "1024217", "x": 0.66, "y": 0.42, "w": 0.21, "direction": "still", "board": "01A" },
+  "out": { "subject": "1024217", "x": 0.5, "y": 0.5, "w": 0.475, "direction": "down", "board": "01C" },
+  "boards": [
+    {
+      "id": "01A",
+      "frame": 0,
+      "name": "Open inside the grid",
+      "image": "frames/b01-01-f0000.webp",
+      "surface": "web app collection grid",
+      "cast": ["1024217", "1726716"],
+      "source": { "kind": "capture", "ref": "capture/scroll-0.png", "how": "browser capture, 1600x900 at 2x, light" },
+      "note": "The real grid at rest. The film shows the videos playing.",
+      "motion": []
+    },
+    {
+      "id": "01B",
+      "frame": 96,
+      "name": "Lift the hero card",
+      "image": "frames/b01-02-f0096.webp",
+      "surface": "web app collection grid",
+      "cast": ["1024217"],
+      "source": { "kind": "footage", "ref": "footage/grid-take-3.mov", "at": "00:00:04.20" },
+      "note": "The card leaves its measured slot; its neighbours hold.",
+      "motion": [
+        { "subject": "hero card", "trigger": 96, "first": 98, "peak": 118, "rest": 130,
+          "curve": "ease-out cubic-bezier(0.23, 1, 0.32, 1)", "from": "scale 0.96, slot position",
+          "note": "Shadow grows with the lift; no blur." }
+      ]
+    },
+    {
+      "id": "01C",
+      "frame": 160,
+      "name": "Hand the card to the next beat",
+      "image": "frames/b01-03-f0160.webp",
+      "surface": "client chat sending a prompt",
+      "cast": ["1024217"],
+      "source": { "kind": "stand-in", "ref": "src/b01-03.html", "replace": "record a real client sending the prompt and the two tool calls" },
+      "emulated": [{ "material": "liquid glass" }],
+      "note": "STAND-IN: record a real client sending the prompt and the two tool calls. GLASS: RECORD IN SWIFTUI",
+      "motion": [
+        { "subject": "chat sheet", "trigger": 160, "first": 161, "peak": 170, "rest": 176,
+          "curve": "ease-in-out cubic-bezier(0.77, 0, 0.175, 1)", "note": "Moves on screen, so ease-in-out." }
+      ]
+    }
+  ]
+}

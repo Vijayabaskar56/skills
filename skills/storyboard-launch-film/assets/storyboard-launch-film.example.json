@@ -1,0 +1,25 @@
+{
+  "film": "Product launch film",
+  "fps": 60,
+  "frameSize": [1600, 900],
+  "cutBoundary": "next",
+  "cast": "design/cast/manifest.json",
+  "castImages": "img/{id}.jpg",
+  "hero": "1024217",
+  "beats": ["design/b01/beat.json", "design/b02/beat.json"],
+  "notes": "design/STORYBOARD-NOTES.md",
+  "review": "design/review",
+  "reference": { "clips": "references/clips", "board": "references/planning-board.png" },
+  "capture": {
+    "web": { "tool": "ardia", "url": "https://app.example.com/collection", "viewport": "1600x900@2", "scheme": "light" },
+    "app": { "tool": "argent", "device": "iPhone 17 Pro", "bundleId": "com.example.app" }
+  },
+  "render": { "tool": "node" },
+  "codeSources": ["../product/src/components", "../product-extension/src/popup"],
+  "footage": "references/app-footage",
+  "materials": [
+    { "name": "liquid glass", "label": "GLASS: RECORD IN SWIFTUI", "detect": "backdrop-filter" }
+  ],
+  "genericDevices": [],
+  "continuity": { "position": 0.02, "size": 0.05 }
+}
