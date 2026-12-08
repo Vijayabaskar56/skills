@@ -42,5 +42,7 @@ else
 fi
 
 echo "session Magnific sign-in and Relax mode: run scripts/find-browser.sh --magnific --cmd \"<the exact prefix that will generate>\", or check the web app by hand"
-echo "session Magnific MCP (optional, read-only checks): confirm a magnific tool such as creations_cost answers"
+# Magnific MCP: needed for the paid route, optional for Relax. A missing one does not fail doctor.
+"$here/setup-mcp.sh" --check | sed 's/^missing /optional (paid route) /'
+echo "session Magnific MCP sign-in: confirm the magnific account_balance tool answers; if it asks to authenticate, sign in (Claude Code: /mcp -> magnific -> Authenticate; Codex: codex mcp login magnific)"
 exit $missing
