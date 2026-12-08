@@ -1,0 +1,22 @@
+{
+  "source": "Collection 'Studio work' in the team's own account, read through the product API",
+  "order": "as the product lists them, newest first",
+  "items": [
+    {
+      "id": "1024217",
+      "name": "Typeface launch",
+      "url": "https://x.com/example/status/1",
+      "image": "https://media.example.com/1024217.jpg",
+      "w": 1200,
+      "h": 675
+    },
+    {
+      "id": "1726716",
+      "name": "Onboarding study",
+      "url": "https://x.com/example/status/2",
+      "image": "https://media.example.com/1726716.jpg",
+      "w": 1080,
+      "h": 1080
+    }
+  ]
+}
