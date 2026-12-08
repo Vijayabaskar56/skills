@@ -1,12 +1,13 @@
 ---
 name: magnific-assets
-description: Use when making app art with Magnific without spending credits - animating an illustration into a subtle looping AVIF, or generating an image, video, audio or 3D asset in Relax mode - or when a generated loop looks off (moves too much, slides, rough cut-out edges). Picks the project, drives the web app, judges the motion, builds and audits the loop. Not for paid generation through the Magnific MCP or API.
+description: Use when making app art with Magnific - animating an illustration into a subtle looping AVIF, or an image, video, audio or 3D asset - free in Relax mode, or paid through the Magnific MCP when the person opts in - or when a loop looks off (moves too much, slides, rough cut-out edges). Picks the project, generates, judges the motion, builds and audits the loop. Not for ads or films; use Magnific's plugin skills.
 argument-hint: "<art file or folder> <what should move>"
 ---
 
 # Magnific assets
 
-Generate in Magnific's web app in Relax mode (0 credits), then build the asset locally. Scripts are
+Generate in Magnific's web app in Relax mode (0 credits), or, when the person opts in, through the
+Magnific MCP for credits (`references/paid.md`); then build the asset locally. Scripts are
 in `scripts/`; run Python ones with `$MAGNIFIC_PY` (a venv with numpy, scipy, Pillow). Project facts
 (asset folder, size budget, last Magnific project, how the app wires art) live in the repo's
 `.magnific-assets.json` and the notes file it names; `references/first-run.md` builds them.
@@ -14,7 +15,9 @@ in `scripts/`; run Python ones with `$MAGNIFIC_PY` (a venv with numpy, scipy, Pi
 ## 0. Check setup
 
 Run `scripts/doctor.sh`. Fix each `missing` line with `references/setup.md`, asking once before
-installing anything. If `.magnific-assets.json` is missing, follow `references/first-run.md`.
+installing anything. When it reports the Magnific MCP as not configured, offer
+`scripts/setup-mcp.sh` (adds it to Claude Code and Codex) and tell the person how to sign in; the
+paid route cannot run without it. If `.magnific-assets.json` is missing, follow `references/first-run.md`.
 
 **Done when** doctor exits 0 and the repo has `.magnific-assets.json`.
 
@@ -43,7 +46,13 @@ if the named part is too small, propose a bigger part or another motion before g
 **Done when** you have named the category, the model and, for video, what moves, its size and its
 travel in display points.
 
-## 3. Find a browser driver
+## 3. Pick the route, then find a browser driver
+
+Free (Relax, web app) is the default. Offer the paid route (`references/paid.md`) only when no
+browser driver works, the person has no web-app access, or they ask for it; it spends credits, so
+the person must choose it this run. On the paid route skip the rest of this step and step 4, and
+follow `references/paid.md` up to a downloaded clip.
+
 
 Run `scripts/find-browser.sh --magnific`, with `--cmd "<prefix>"` when you will drive a scoped tab
 (a named or pinned session): it checks that exact tab. Follow the person's rules for who drives
@@ -51,8 +60,8 @@ the browser; some send it to another agent with a brief. If it prints a driver, 
 and use or write that tool's driver script for this machine. If it prints `manual`, give the person
 the manual steps from the same file and wait for the downloaded file.
 
-**Done when** find-browser reports `signed in to Magnific, Relax on`, or the person has the manual
-steps.
+**Done when** find-browser reports `signed in to Magnific, Relax on`, the person has the manual
+steps, or the person chose the paid route.
 
 ## 4. Generate in Relax mode
 
@@ -105,8 +114,11 @@ checks ran.
 
 ## Hard rules
 
-- Generate only in the web app's Relax mode; the Magnific MCP's generate tools charge credits even
-  on an unlimited plan. Use the MCP only to list projects, find creations and read their cost.
+- Free route: generate only in the web app's Relax mode. The Magnific MCP's and API's generate
+  calls charge credits even on an unlimited plan.
+- Paid route: only when the person chose it this run, with the price shown (`simulate_cost`) and a
+  yes before each generation or batch. Never fall back from free to paid on your own, and never
+  resubmit a paid call that may still be running.
 - Generate only after step 1's project question was answered in this run.
 - Clone or change a real person's voice only with that person's consent.
 - Show the user every generated clip or a contact sheet of it before saying what it does.
@@ -116,8 +128,9 @@ checks ran.
 
 ## Report
 
-- Magnific project used, model, resolution, and each creation's cost from `creations_cost` (or
-  "Generate read Relax mode" when the MCP is not connected)
+- Route (Relax or paid), Magnific project used, model, resolution, and each creation's cost from
+  `creations_cost` (or "Generate read Relax mode" when the MCP is not connected); on the paid route
+  also the credits left
 - For each clip tried: the judging score and the frame range kept or the reason it was dropped
 - The audit JSON (`pass`, each check value), AVIF size and frame count
 - Paths of the preview GIF and the installed files
