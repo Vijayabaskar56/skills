@@ -10,6 +10,8 @@
     "account": { "team": "TEAMID1234", "name": "Example Ltd" },
     "prebuildEnv": null,
     "version": "1.0.0",
+    "builder": "local",
+    "easProfile": null,
     "signing": "automatic",
     "exportOptions": null,
     "groups": [{ "id": "GROUP_ID", "name": "Designers", "external": true }]
