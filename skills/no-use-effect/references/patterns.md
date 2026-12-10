@@ -111,7 +111,7 @@ const { data: product } = useQuery({
 });
 ```
 
-In this repo, add or reuse a hook in `lib/api/hooks` rather than calling `useQuery` in a screen.
+Add or reuse a hook in the repo's query hooks folder rather than calling `useQuery` in a screen.
 React Query, SWR, TanStack Query, or framework-provided fetching handle caching, deduplication,
 cancellation, retries, background refetching, stale-while-revalidate, and SSR hydration.
 
