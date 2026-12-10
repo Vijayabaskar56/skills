@@ -49,9 +49,10 @@ Playwright and raw DevTools. For a GUI app other than the browser, run it with `
 stop it yourself when done. If the user asked to watch, give them the tunnel command from
 `references/drivers.md`.
 
-If you hand the driving to a subagent, give it the mid tier (Sonnet in Claude Code), not the
-cheapest: it must read the page after each action and recover from missed clicks and dialogs.
-Pass it the `cdp` line and the owner token, and keep step 5 in your own session.
+If you hand the driving to a subagent, follow your `AGENTS.md` or `CLAUDE.md` rule for who drives a
+headed browser, when it has one. Otherwise give it the mid tier, not the cheapest: it must read the
+page after each action and recover from missed clicks and dialogs. Pass it the `cdp` line and the
+owner token, and keep step 5 in your own session.
 
 **Done when** the task's own check passes (the page state, the file, the screenshot).
 
