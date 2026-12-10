@@ -1,6 +1,6 @@
 ---
 name: verify-on-device
-description: Use when a change alters what a React Native app renders, or when asked to check, test or QA a screen on a simulator or emulator. Verifies it with argent - reuse or write a saved flow, drive the app by deep link when no flow reaches it, read recordings with ffmpeg, and clean up media. Not for a saved regression test from acceptance criteria; use argent-qa-flows.
+description: Use when a change alters what a React Native app renders, or when asked to check, test or QA a screen on a simulator or emulator. Verifies it with argent - reuse or write a saved flow, drive the app by deep link when no flow reaches it, read recordings with ffmpeg, and clean up media. Not for a saved regression test from acceptance criteria; use argent-qa-e2e.
 argument-hint: "screen or area to verify, e.g. settings profile section"
 ---
 
@@ -44,18 +44,19 @@ file says what replaces it. The last line says whether the flows folder is gitig
 
 ## 3. Run the flow
 
-Call `flow-execute` with `project_root` (the absolute repo root). If `flowsDir` is
-`.argent/flows`, pass `name`; otherwise pass `flow_path`, the flow's absolute path, because `name`
-reads only `.argent/flows/<name>.yaml`. For a fragment, call `flow-read-prerequisite` with the same
-flow source, put the app in that state, then set `prerequisiteAcknowledged: true`.
+Call `e2e-execute` with `project_root` (the absolute repo root) and `device` (the UDID or serial
+from step 1; with more than one device booted the run fails without it). If `flowsDir` is
+`.argent/e2e` or `.argent/flows`, pass `name`; otherwise pass `e2e_test_path`, the flow's absolute
+path, because `name` reads only those two folders. For a fragment, read `executionPrerequisite` in
+its YAML, put the app in that state, then set `prerequisiteAcknowledged: true`.
 
-To record, call `screen-recording-start` before `flow-execute` and `screen-recording-stop` after
+To record, call `screen-recording-start` before `e2e-execute` and `screen-recording-stop` after
 it, pass or fail, and keep the `video` path it returns. If start reports a recording already
 running, call `screen-recording-stop` first and delete that video with `clean-media.sh`. For a
 timing question, start with `trimStatic: false` and `showTouches: false`: trimmed timestamps do not
 match the wall clock, and touch markers trip the scene detection in `references/frames.md`.
 
-**Done when** `flow-execute` reports every step passed, or you have the failing step and its error.
+**Done when** `e2e-execute` reports every step passed, or you have the failing step and its error.
 
 ## 4. Drive argent by hand when no flow reaches it
 
@@ -75,7 +76,7 @@ a non-happy path into the matching `*-edge-cases`, and a shared prefix into a fr
 `references/flow-steps.md` before writing YAML. If `find-flows.sh` printed `gitignored`, say so
 when you add a flow.
 
-**Done when** the flow you added or changed passes one full `flow-execute` run.
+**Done when** the flow you added or changed passes one full `e2e-execute` run.
 
 ## 6. Read the result
 
@@ -108,7 +109,7 @@ emulator, stop it with the config's `android.stop` command.
 ## Report
 
 - Device: platform, name, OS, and UDID or AVD
-- Each flow run: its name and the `flow-execute` result, with the failing step if any
+- Each flow run: its name and the `e2e-execute` result, with the failing step if any
 - Each hand-driven check: the deep link opened and the argent actions taken
 - Recordings made: each `video` path, and the start options if not the defaults
 - Screenshots and frames looked at: path and what each shows
