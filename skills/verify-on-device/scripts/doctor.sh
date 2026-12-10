@@ -74,5 +74,5 @@ if [ "$platform" = android ] || [ "$platform" = both ]; then
   fi
 fi
 
-echo "session argent-mcp confirm the argent MCP tools (list-devices, describe, flow-execute) are callable"
+echo "session argent-mcp confirm the argent MCP tools (list-devices, describe, e2e-execute) are callable"
 exit "$missing"
