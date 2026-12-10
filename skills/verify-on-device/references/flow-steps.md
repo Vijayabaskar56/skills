@@ -25,5 +25,5 @@ Read before writing or editing a flow in the config's `flowsDir`.
 - Disabled state is not in the tree. Assert it by behaviour: tap Continue, then
   `assert: { visible: { id: screen_… } }` to prove nothing navigated.
 - Keep `screen-recording-start` and `-stop` out of flows. A failing step skips the stop and wedges
-  the next run. Record around `flow-execute` from outside.
+  the next run. Record around `e2e-execute` from outside.
 - Skip `snapshot:` baselines on screens with a live map or other pixels that change between runs.
