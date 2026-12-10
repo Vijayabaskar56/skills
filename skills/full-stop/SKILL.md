@@ -9,23 +9,24 @@ Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT).
 
 Do the same work as `full-send`, but stop with the PR ready for the user to merge.
 
-## 1. Follow full-send
+## 1. Keep it from merging
+
+Before any other work, if a PR already exists, turn off its auto-merge and take it out of any merge
+queue. Check again right after the PR is filed and before each push, and report these changes. If
+you cannot stop automatic merging, report the blocker before going on. You may commit, push,
+rebase, fix conflicts, and use `--force-with-lease` on this task's branch.
+
+**Done when** auto-merge is off and the PR is in no merge queue, or no PR exists yet.
+
+## 2. Follow full-send
 
 Read [full-send](../full-send/SKILL.md) and follow its steps 1 to 5, its proof rules and its
 testing grant. A "full stop" request is the permission for that work, including the test methods
 Proof needs, even where a project file says to ask first. Full-send's merge permission does not
-apply; the rules below take precedence.
+apply; step 1 and the hard rules of this skill take precedence.
 
-**Done when** the PR is filed with proof and review covering the final diff.
-
-## 2. Keep it from merging
-
-You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on this task's branch.
-Before work begins, turn off any existing auto-merge and take the PR out of any merge queue. Check
-again before each push, and report these changes. If you cannot stop automatic merging, report the
-blocker before going on.
-
-**Done when** auto-merge is off and the PR is in no merge queue.
+**Done when** the PR is filed with proof and review covering the final diff, and step 1's check
+passed again after filing.
 
 ## 3. Stop at the gate
 
