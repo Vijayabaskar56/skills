@@ -104,11 +104,10 @@ Agreed: APPROVE on the current behavior diff, no blocker or should open, and no 
 own. Stuck: an item stays disputed after two replies, or the budget ends. Show both sides in two or
 three lines each and let the user decide. Budget end is not approval.
 
-Push after agreement only if the user asked to push, ship or update the PR. If you push to a PR,
-add this line to its description: `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict:
-approved`. Add `on <effort>` only if verified.
+Push after agreement only if the user asked to push, ship or update the PR. Give the rounds and
+the model in your reply only; commits and the PR description name no AI tool or model.
 
-**Done when** the loop ended agreed or stuck, and the PR line is added if you pushed.
+**Done when** the loop ended agreed or stuck.
 
 ## Hard rules
 

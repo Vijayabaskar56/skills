@@ -65,9 +65,10 @@ evidence section. Add one line that says how you proved the change.
 ## 5. Babysit the PR
 
 Follow the `babysit-pr` skill. Fix real findings and CI failures, and prove each fix before you
-push it. Stay active from step 1 to step 6: if you end your turn while checks or bots are pending,
-nobody prompts you again. Wait with babysit-pr's watcher (`watch_pull_request` in T3 Code). If you
-stop before the merge, call `unwatch_pull_request` first.
+push it. Wait the way babysit-pr's step 2 says. End your turn only while its watcher is armed
+(`watch_pull_request` in T3 Code, its `pr-wait` script elsewhere): the watcher wakes you.
+With no watcher armed nobody prompts you again, so keep working until the merge. If you stop before
+the merge, call `unwatch_pull_request` first.
 
 **Done when** the merge gate below passes on the latest commit.
 

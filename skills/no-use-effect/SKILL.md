@@ -7,8 +7,8 @@ description: Use when writing, editing, reviewing, fixing or refactoring any Rea
 
 Components never import or call `useEffect`. A direct `useEffect` lives only inside a reusable
 custom hook: `useMountEffect` itself, or a `useData`-style hook when no fetching library fits.
-Root `AGENTS.md` states the same rule. `references/patterns.md` has a worked bad/good example for
-every row below; open it when the one-line answer is not enough.
+`references/patterns.md` has a worked bad/good example for every row below; open it when the
+one-line answer is not enough.
 
 ## Pick the replacement
 
@@ -18,7 +18,7 @@ Before writing an effect, find your situation in this table and write the right-
 | --- | --- |
 | Write `useEffect(() => setX(f(y)), [y])`, or keep state that mirrors other state or props | Compute it during render: `const x = f(y)`. Wrap in `useMemo` only if it takes over 1ms on a throttled CPU (measure with `console.time`). |
 | Chain effects that set state that triggers the next effect | Derive what you can inline and do every update in the one event handler. |
-| `fetch()` then `setState()`, or reimplement caching, retries or cancellation | A TanStack Query hook from `lib/api/hooks`. On React 19+, `use(promise)` inside `<Suspense>` also works. |
+| `fetch()` then `setState()`, or reimplement caching, retries or cancellation | A TanStack Query hook from the repo's query hooks folder. On React 19+, `use(promise)` inside `<Suspense>` also works. |
 | Set a state flag so an effect does the real work ("set flag, effect runs, reset flag") | Do the work in the event handler. Procedural logic (validate, transform, submit) belongs there. Share logic between handlers with a plain function. |
 | Call `onChange` or a parent callback from an effect | Update local state and call the parent in the same handler, or make the component fully controlled (preferred). If the child fetched the data, let the parent own the fetch and pass data down. |
 | Subscribe to an external store or browser/device API by hand | `useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)`, wrapped in a custom hook. |
@@ -33,11 +33,22 @@ Before writing an effect, find your situation in this table and write the right-
 
 ## Use the escape hatch
 
-`useMountEffect` is the only effect a component may call. Import it from the project hook:
+`useMountEffect` is the only effect a component may call. Search the repo for `useMountEffect`
+and import the hook it already has. If the repo has none, add it beside the other shared hooks.
+The empty dependency array is the hook's API, so put the repo linter's disable comment for
+exhaustive-deps on the `useEffect` line:
 
 ```tsx
-import { useMountEffect } from "@/hooks/use-mount-effect";
+import { useEffect } from "react";
 
+export function useMountEffect(effect: () => void | (() => void)) {
+  useEffect(effect, []);
+}
+```
+
+Then call it:
+
+```tsx
 useMountEffect(() => {
   const subscription = subscribeToSomething();
   return () => subscription.remove();
@@ -68,15 +79,24 @@ its only caller) that owns the effect and exposes a clean return value.
 
 ## Check your work
 
-Run `npm run lint`. The `anti-slop/no-direct-use-effect` rule (`.oxlintrc.json`) fails on any
-`useEffect` call outside a custom hook, including a hook defined inside a component.
+Run the repo's lint script (the `lint` entry in `package.json`). If its lint config has a rule
+against direct `useEffect`, that rule is the check. If it has none, grep the files you changed for
+`useEffect(`: every match must sit inside a named `use*` hook defined at module level.
+
+**Done when** lint exits 0 and that grep finds no `useEffect(` call in a component.
 
 ## Hard rules
 
 - Call `useEffect` only inside a named custom hook; in components, use a row above or
   `useMountEffect`.
-- Import `useMountEffect` from `@/hooks/use-mount-effect`.
-- Fetch through TanStack Query hooks in `lib/api/hooks`.
+- Import the repo's one `useMountEffect`; create it only when a search finds none.
+- Fetch through the repo's TanStack Query hooks.
 - Fix a misbehaving effect by removing it; never add a ref to stop double-firing, loops or stale
   reads.
-- Run `npm run lint` before calling component work done.
+- Run the repo's lint script before calling component work done.
+
+## Report
+
+- Each `useEffect` removed or avoided, with the replacement row used
+- Whether `useMountEffect` was imported or created, and its path
+- The lint command run and its exit code, or the grep result when the repo has no such rule
