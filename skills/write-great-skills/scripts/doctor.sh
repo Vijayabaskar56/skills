@@ -27,6 +27,5 @@ else
   echo "optional shellcheck: deeper checks for skill scripts (brew install shellcheck or apt install shellcheck)"
 fi
 
-echo "session unslop: confirm the unslop skill is in your skill list; the hard rules run it on the prose"
 
 exit "$missing"
