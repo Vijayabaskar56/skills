@@ -92,7 +92,7 @@ guess. Cover `<base>..HEAD` (`<base>..<commit>` on a resume) plus uncommitted wo
 diff, send a subagent and ask for one line per tester-visible change as `Screen: change (file)`.
 
 Write them as `references/notes.md` shows: one fragment line per tester-visible change, carried
-known issues, one `Please check:` line, near 1200 characters. Run `unslop` on it, save it as
+known issues, one `Please check:` line, near 1200 characters. Save it as
 `<scratch>/notes.txt` and run `scripts/check-notes.sh <scratch>/notes.txt`. Then follow
 `notes.review`: `show-and-continue` prints the draft and takes edits that arrive before upload.
 
