@@ -136,7 +136,7 @@ account: the refusal you expect may not fire.
 
 ## Hard rules
 
-- Write skills with straight quotes and no em or en dashes. Run `unslop` on the prose.
+- Write skills with straight quotes and no em or en dashes.
 - Ship a skill only after lint exits 0.
 - Install a shared skill from one source: a skills.sh install (`npx skills add owner/repo -g`,
   with `#<sha>` only to freeze it) or a symlink to one checkout. Never hand-copy a skill folder.
