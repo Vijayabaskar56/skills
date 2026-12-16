@@ -22,6 +22,7 @@ Agent skills by Vijayabaskar, for Claude Code, Codex, OpenCode and any agent
 | `perf-check` | Benchmarking a screen's open and scroll frames on an Android phone against a baseline, with trace triage |
 | `perf-review` | Ranking the likely causes of a React or React Native performance regression |
 | `png-sequence-animation` | Splitting a photo into PNG layers that swing or move on their own, with shadows and reflections that follow the parts |
+| `slack-reply` | Drafting a Slack reply in your voice ("Hey @Name ..."), checked by unslop and a draft-check script |
 | `ship-builds` | iOS TestFlight and Android builds for testers, built locally or on EAS |
 | `sol-loop` | A GPT Sol review loop with a round budget and a findings ledger |
 | `takeover` | Finishing someone else's PR, branch or thread while keeping their credit |
