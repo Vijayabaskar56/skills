@@ -1,8 +1,7 @@
 # OpenCode
 
 - Worker and scout: the `subagent` tool, type `general`. Effort is part of the model string, as
-  `<model>#<effort>`, such as `opencode-go/deepseek-v4.1-flash#low`. Use OpenCode Go models,
-  never a free-tier one: its usage limit stops workers mid-run.
+  `<model>#<effort>`, such as `opencode-go/deepseek-v4.1-flash#low`.
   A bare model id runs at the default effort.
 - Do not use type `explore` for workers: it is read-only and cannot write its report.
 - Parallel: issue every `subagent` call in one tool block; each runs as a background session.
