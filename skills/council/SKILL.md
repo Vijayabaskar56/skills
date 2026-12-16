@@ -23,9 +23,22 @@ Use one strong model from each of three providers, at high reasoning effort. If 
 from each provider, for example Claude Opus, GPT Sol and Gemini Pro. Never pick Fable unless the
 user asks for it.
 
-In T3 Code, call `orchestrator_capabilities` once to resolve the models, then start one
-`delegate_task` per member, in parallel. Elsewhere, use the harness's subagent tools. If you cannot
-reach three providers, or a named member is unavailable, report it instead of substituting.
+Pick the route by checking for T3's `delegate_task` tool. T3 tools can load late, so look the name
+up once (tool search) before deciding it is absent.
+
+- **T3 Code:** call `orchestrator_capabilities` once to resolve the models, then start one
+  `delegate_task` per member, in parallel (`role: "review"`, `mode: "async"`).
+- **Elsewhere:** run the member on your own provider as a native subagent (Claude Code: the `Agent`
+  tool with that model). Run each other member through its CLI as a background shell command, all
+  started together, read-only:
+  - Codex: `codex exec -m <model> -c model_reasoning_effort=high -s read-only --json "<brief>"`.
+    Save `thread_id` from the `thread.started` event; the reply is the `agent_message` item. Next
+    round: `codex exec resume -m <model> -c model_reasoning_effort=high --json <thread_id> "<brief>"`.
+  - OpenCode: `opencode run --agent plan -m '<provider/model>#high' --format json "<brief>"`. Save
+    the `sessionID`; the reply is the `text` parts. Next round: add `--session <sessionID>`.
+
+If you cannot reach three providers, or a named member is unavailable, report it instead of
+substituting.
 
 **Done when** three delegates are running, one per provider, or the gap is reported.
 
