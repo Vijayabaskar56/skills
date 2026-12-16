@@ -47,8 +47,16 @@ provider, model and effort only if exposed. Use `delegate_task` every round (`ro
 `mode: "async"`) with a new `clientRequestId`, and save the `taskId`. Do not use `t3_thread_send`,
 `create_threads` or `t3_thread_launch` for review.
 
-Outside T3, use a native Sol subagent and keep its ID. In Claude Code, use a custom subagent only if
-it is set up to run Sol. If no route runs Sol, report the blocker; do not substitute a model.
+Check for T3 by looking up `delegate_task`; T3 tools can load late, so search for it once before
+deciding it is absent. Outside T3, in Codex, use a native Sol subagent and keep its ID. Anywhere
+else (Claude Code, OpenCode), run Sol through the Codex CLI as a background shell command:
+
+```
+codex exec -m <sol model> -c model_reasoning_effort=high -s read-only --json "<brief>"
+```
+
+Save `thread_id` from the `thread.started` event as the reviewer ID; the verdict is the
+`agent_message` item. If no route runs Sol, report the blocker; do not substitute a model.
 
 Do not edit scoped files while review runs. Wait for the notice; do not poll or start a second
 reviewer. A timeout, error or no reply is not approval. On failure, cancel, confirm it stopped, and
@@ -91,8 +99,9 @@ first. Do not agree only to end the loop.
 ## 4. Run the next round
 
 Start one only if budget remains and a blocker or should is open, behavior code changed, or the
-approval does not cover the current behavior diff. Use a fresh `delegate_task` in T3, or follow up
-the saved native ID. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` with
+approval does not cover the current behavior diff. Use a fresh `delegate_task` in T3, follow up
+the saved native ID, or run `codex exec resume -m <sol model> -c model_reasoning_effort=high --json
+<thread_id> "<brief>"`. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` with
 evidence), the same base diff and the change since the last round. Tell Sol to check open ids and
 changed code only, and to mark each old id `resolved` or `still open: <reason>`.
 
