@@ -17,7 +17,8 @@ Name the harness you run in and read its reference. It says which tool starts a 
 start several at once, how to wait, and which models count as cheap and strong. In Claude Code it
 runs steps 4 to 6 as one Workflow with `deep-swarm/assets/claude-workflow.js`. If the harness
 can start no subagents at all, stop and tell the user; a single agent playing every role is not a
-swarm.
+swarm. Any agent run through OpenCode uses an OpenCode Go model (`opencode-go/...`) unless the user
+names another; a free-tier model (`opencode/*-free`) hits its usage limit and stops agents mid-run.
 
 **Done when** you can name the tool you will use for a worker and for the strong pass.
 
