@@ -7,6 +7,7 @@ Agent skills by Vijayabaskar, for Claude Code, Codex, OpenCode and any agent
 | --- | --- |
 | `agent-display` | A headed browser or GUI app on a Linux host on demand, on a virtual display that stops after the task |
 | `babysit-pr` | Watching a PR through CI and review bots with one watcher, and fixing the real findings |
+| `brain` | Shared memory across agents: the Executor brain skill and its brief, context and remember rules |
 | `btca` | Answering "how does library X work" from cloned source in `~/work/references` |
 | `council` | Read-only review from three models on three providers, looped until they agree |
 | `figma-to-code` | Building pixel-accurate React or React Native UI from a Figma node |
