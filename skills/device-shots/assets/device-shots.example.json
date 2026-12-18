@@ -1,0 +1,16 @@
+{
+  "modelsDir": "devices/models",
+  "takesDir": "devices/takes",
+  "shotsDir": "shots",
+  "reviewDir": "devices/review",
+  "notes": "docs/device-shots.md",
+  "manifest": null,
+  "webCapture": "devices/capture.py",
+  "iosDevice": null,
+  "androidDevice": null,
+  "audio": null,
+  "presets": {
+    "preview": {"width": 1920, "height": 1080, "percentage": 75, "samples": 4, "fps": 30},
+    "final": null
+  }
+}
