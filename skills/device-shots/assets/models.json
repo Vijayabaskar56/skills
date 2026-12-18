@@ -1,0 +1,16 @@
+{
+  "macbook": {"blenderkit": "8a40e225-9f8a-48ac-aa9b-f240e0c3366e", "title": "Macbook Pro 14 inch 2024", "author": "Steven Yap",
+    "object": "Display.002", "slot": 1, "normal": [0, -1, 0], "up": [0, 0, 1], "hinge": "Rotate Screen.001"},
+  "iphone": {"blenderkit": "f55a6114-dc21-4bde-8401-b689ede28d35", "title": "IPhone 17 Pro Max", "author": "Fiq KM",
+    "object": "iPhone 17 ProMax", "material": "17ProMax_Screen", "normal": [0, 0, -1], "up": [0, 1, 0]},
+  "ipad": {"blenderkit": "3ecc3f83-2a7d-45d5-bf15-cf930a0a75a4", "title": "IPad Pro 2024 13 inch Space Black", "author": "Steven Yap",
+    "object": "Extruded.009", "material": "Material", "normal": [0, 0, 1], "up": [0, 1, 0]},
+  "display": {"blenderkit": "94a4383c-8e65-44aa-a9d8-0fea585c4341", "title": "Apple Studio Display 27in", "author": "Steven Yap",
+    "object": "Screen", "material": "Screen", "normal": [0, -1, 0], "up": [0, 0, 1]},
+  "pixel": {"blenderkit": "f2a6e277-dd5c-4d77-bfe9-23ca86575e07", "title": "Google Pixel 9 Pro", "author": "Seatla Morake",
+    "object": "Screen Emission", "material": "Screen Emission", "normal": [0, 0, 1], "up": [0, 1, 0]},
+  "galaxy": {"blenderkit": "b49df7b8-7010-4266-ac3e-c7421d8d4ee6", "title": "Samsung Galaxy S25 Ultra", "author": "Seatla Morake",
+    "object": "Screen", "material": "Material.001", "normal": [0, 0, 1], "up": [0, 1, 0]},
+  "tablet": {"blenderkit": "d5d295a0-6510-41b4-b649-9b45170e6c37", "title": "Samsung Galaxy Tablet", "author": "Sero tonin",
+    "object": "TAB", "plane": [0.1195, 0.2055, 0.0002], "normal": [0, 0, -1], "up": [0, 1, 0]}
+}

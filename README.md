@@ -10,6 +10,7 @@ Agent skills by Vijayabaskar, for Claude Code, Codex, OpenCode and any agent
 | `brain` | Shared memory across agents: the Executor brain skill and its brief, context and remember rules |
 | `btca` | Answering "how does library X work" from cloned source in `~/work/references` |
 | `council` | Read-only review from three models on three providers, looped until they agree |
+| `device-shots` | Putting a real recording of an app, site or extension on a 3D device in Blender: licensed models, takes retimed to beats, Baku renders with a moving camera |
 | `figma-to-code` | Building pixel-accurate React or React Native UI from a Figma node |
 | `file-pr` | Filing a short, problem-first PR with before and after evidence from `fleet upload-file` |
 | `full-send` | Taking a change to a merged PR unattended: prove, review, file, babysit, merge |
