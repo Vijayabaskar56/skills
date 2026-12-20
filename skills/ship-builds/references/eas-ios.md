@@ -59,3 +59,10 @@ The runtime an OTA must target is the third field from wait-eas-ios.sh. You can 
 
 **Done when** groups list shows every configured group, invite-groups printed a beta review state
 when a group is external, and the tag exists.
+
+## Report
+
+Add to the SKILL.md report for an EAS iOS build:
+
+- The runtime wait-eas-ios printed, in place of the ota-runtime value
+- The EAS build id and the submission URL

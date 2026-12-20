@@ -38,3 +38,10 @@ SKIP_ENV_VALIDATION=1 npx eas-cli status --json --non-interactive | jq '.submiss
 this request asks (`npx eas-cli submit -p android --id <build id> --profile <profile>`).
 
 **Done when** the build is FINISHED and, if submitted, the submission is FINISHED.
+
+## Report
+
+Add to the SKILL.md report for an EAS Android build:
+
+- Account, project, profile, build id, status and artifact URL
+- The Play submission's status, track and release status

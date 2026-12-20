@@ -142,12 +142,9 @@ Reply with this list, quoting the values the scripts and `asc` printed:
 - Perf: the compare PASS/FAIL line and every REGRESSED row, or why the step was skipped
 - Resume: the `resume` line, and every `warn` line resume-state printed
 - Accounts: the Apple team and the Expo owner each platform shipped to
-- iOS: build N, the `processing` state upload-ios printed, the runtime (from ota-runtime, or from
-  wait-eas-ios for EAS), and each group line and the beta review state invite-groups printed. For
-  EAS: build id and submission URL
-- Android: path, size, versionCode, signer. Debug-signed means sideload only, not Play. For EAS:
-  account, project, profile, build id, status, artifact URL, and the submission's status, track
-  and release status
-- OTA: per runtime, the update group and id, the `ota-served.sh` line, the `ota-sentry-check.sh`
-  lines or the skip reason, and the app files that changed in the directory published
+- iOS: build N, the `processing` state upload-ios printed, the runtime from ota-runtime, and each
+  group line and the beta review state invite-groups printed
+- Android: path, size, versionCode, signer. Debug-signed means sideload only, not Play
+- EAS builds and OTA updates: the items under Report in `references/eas-ios.md`,
+  `references/eas-android.md` or `references/ota.md`
 - Skipped steps, each with its reason

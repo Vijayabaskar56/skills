@@ -137,3 +137,12 @@ or label (a Profile or About screen), quote the value testers should see.
   changed files between the first and second publish, so the second update shipped changes the list
   left out. Step 1 lists the changed files at publish time and marks the ones this session did not
   write; the report lists the files from the directory actually published.
+
+## Report
+
+Add to the SKILL.md report, per runtime published:
+
+- The update group and id
+- The `ota-served.sh` line
+- The `ota-sentry-check.sh` lines, or the skip reason
+- The app files that changed in the directory actually published
