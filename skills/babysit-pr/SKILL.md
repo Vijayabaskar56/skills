@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Use when the user asks to monitor, watch or babysit a PR. Waits with T3's watch_pull_request or the bundled pr-wait, verifies review-bot findings (Greptile, Macroscope, CodeRabbit), fixes real ones and keeps the PR rebased. Works in Claude Code and Codex. Not for a quick Claude-only CI fix pass without a watcher; use pstack's babysit.
+description: Use when asked to watch or babysit a PR. Waits on checks and review bots, fixes real findings and keeps the PR rebased. Not for a quick CI fix pass; use fix-ci.
 argument-hint: "PR number or URL"
 ---
 

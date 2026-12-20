@@ -1,6 +1,6 @@
 ---
 name: perf-check
-description: Use when a React Native screen must be checked for frame drops after a UI change or redesign, or asked whether a screen still holds 60fps when opened and scrolled. Benchmarks a release build on an Android phone, gates it against a saved baseline and names known culprits from the trace. Not for reading a diff for likely causes; use perf-review.
+description: Use when a React Native screen must be checked for frame drops after a UI change, or asked whether it holds 60fps when opened and scrolled. Benchmarks a release build on Android against a baseline. Not for reading a diff; use perf-review.
 argument-hint: "screen name from .perf-check.json, or 'baseline' to accept this run"
 ---
 

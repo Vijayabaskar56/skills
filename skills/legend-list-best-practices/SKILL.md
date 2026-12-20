@@ -1,6 +1,6 @@
 ---
 name: legend-list-best-practices
-description: Use when building, auditing or fixing LegendList or @legendapp/list usage in React, React Native or web, or when a list has virtualization, scroll blanking, mount cost, data identity, recycling, row invalidation, measurement, chat anchoring, drawDistance, visibility or performance regression problems. Applies Legend List's own contracts. Not for app-wide slowness outside a list; use argent-react-native-optimization.
+description: Use when building, auditing or fixing LegendList or @legendapp/list in React, React Native or web, or when a list is slow, blanks on scroll, misrecycles rows or loses chat anchoring. Not for app-wide slowness outside a list; use argent-react-native-optimization.
 ---
 
 # Legend List best practices

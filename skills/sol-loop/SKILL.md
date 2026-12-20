@@ -1,6 +1,6 @@
 ---
 name: sol-loop
-description: Use when the user says "sol loop", or another skill asks for a Sol review. Has OpenAI's GPT Sol review a change in a loop, read-only, until both agents agree, with a 3-round budget and a findings ledger. Not for three-provider review; use council. Not for a same-provider review; use smart-review.
+description: Use when the user says 'sol loop', or another skill asks for a Sol review. Has OpenAI's GPT Sol review a change read-only until both agents agree, within 3 rounds. Not for three-provider review; use council.
 ---
 
 # sol-loop

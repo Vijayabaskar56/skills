@@ -1,6 +1,6 @@
 ---
 name: ship-builds
-description: Use when asked for a TestFlight build, a test build or APK for testers, or an OTA (EAS Update) push to installed builds of a React Native or Expo app. Builds iOS locally or on EAS and Android locally or on EAS, sets What to Test notes and invites beta groups, or publishes an OTA to the exact runtime the installed build reports. Not for App Store releases; use eas-app-stores.
+description: Use when asked for a TestFlight build, test build or APK, or an OTA push for a React Native or Expo app. Builds iOS or Android locally or on EAS, sets What to Test notes, and invites testers. Not for App Store releases; use eas-app-stores.
 argument-hint: "platforms, groups or notes to override for this run"
 ---
 

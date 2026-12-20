@@ -1,6 +1,6 @@
 ---
 name: storyboard-launch-film
-description: Use when storyboarding a launch film, product video or promo beat, studying a reference film frame by frame for one, or rebuilding boards a reviewer called slop. Builds timed boards from one real cast and real product pixels, with motion notes in frames, a source tag on every board and continuity checks at every cut. Not for rendering the finished video; use fframes-video.
+description: Use when storyboarding a launch film, product video or promo beat, studying a reference film frame by frame, or rebuilding slop boards. Builds timed boards from a real cast and real product pixels. Not for rendering the video; use fframes-video.
 argument-hint: "beat to board, or reference clip and time range to study"
 ---
 

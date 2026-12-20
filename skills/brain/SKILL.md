@@ -1,6 +1,6 @@
 ---
 name: brain
-description: Use when a task should read or update shared memory across agents, when the user says "remember", or before answering about a person, project, org or tool. Loads the Executor brain skill for brief, context, search and remember. Not for repo facts; write those in that repo's AGENTS.md.
+description: Use when reading or writing shared memory across agents, on remember, or before answering about a person, project or tool. Uses the Executor brain. Not for repo facts; put those in AGENTS.md.
 ---
 
 # brain

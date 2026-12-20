@@ -1,6 +1,6 @@
 ---
 name: magnific-assets
-description: Use when making app art with Magnific - animating an illustration into a subtle looping AVIF, or an image, video, audio or 3D asset - free in Relax mode, or paid through the Magnific MCP when the person opts in - or when a loop looks off (moves too much, slides, rough cut-out edges). Picks the project, generates, judges the motion, builds and audits the loop. Not for ads or films; use Magnific's plugin skills.
+description: Use when making app art with Magnific (looping AVIF illustrations, images, video, audio or 3D assets) or when a loop looks off. Picks the project, generates, judges motion and audits the loop. Not for ads or films; use Magnific's plugin skills.
 argument-hint: "<art file or folder> <what should move>"
 ---
 

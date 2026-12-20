@@ -1,6 +1,6 @@
 ---
 name: takeover
-description: Use when the user asks to take over a PR, branch or agent thread, or asks for a takeover. Finishes someone else's work toward its original goal on a new branch, keeps the original contributors' Git credit, verifies it independently and files it. Not for only rebasing an old PR; use modernize.
+description: Use when asked to take over a PR, branch or agent thread. Finishes someone else's work toward its goal on a new branch, keeps contributor credit, verifies and files it. Not for rebasing an old PR; use modernize.
 argument-hint: "PR, branch or thread to take over"
 ---
 

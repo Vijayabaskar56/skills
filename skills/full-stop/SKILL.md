@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Use when the user says "full stop", even as a closing "Full stop." that reads like emphasis. Does the full-send work (finish, prove, review, file, babysit) but stops with the PR ready for the user to merge and never merges. Not for merging unattended; use full-send.
+description: Use when the user says 'full stop', even as closing emphasis. Does the full-send work (finish, prove, review, file, babysit) but leaves the PR ready to merge and never merges. Not for unattended merge; use full-send.
 ---
 
 # Full Stop

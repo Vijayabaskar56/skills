@@ -1,6 +1,6 @@
 ---
 name: no-use-effect
-description: Use when writing, editing, reviewing, fixing or refactoring any React or React Native component, or when useEffect, side effects, data fetching, state sync or component lifecycle come up. Always active. Replaces direct useEffect with derived state, handlers, useMemo, useSyncExternalStore, TanStack Query, key resets, callback refs or useMountEffect. Not for writing the API call or query hook itself; use native-data-fetching.
+description: Use when writing, editing or reviewing any React or React Native component, or when useEffect, side effects, data fetching or state sync come up. Always active. Replaces direct useEffect with derived state, handlers or queries. Not for the query hook itself; use native-data-fetching.
 ---
 
 # No direct useEffect

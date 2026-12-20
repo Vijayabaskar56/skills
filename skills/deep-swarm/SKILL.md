@@ -1,6 +1,6 @@
 ---
 name: deep-swarm
-description: Use when a question needs breadth before truth, or for "deep swarm" or "swarm research". Runs cheap parallel workers on disjoint angles, then one strong pass that reads every raw report and checks it against source, with optional scouts before and spikes after. Works in Claude Code, Codex, OpenCode and T3. Not for coverage slices or races graded PASS or ISSUES; use pstack swarm.
+description: Use when a question needs breadth before truth, or for 'deep swarm' / 'swarm research'. Runs cheap parallel workers on disjoint angles, then one strong pass checks each report against source. Not for coverage slices; use swarm.
 argument-hint: "<question or goal>"
 ---
 

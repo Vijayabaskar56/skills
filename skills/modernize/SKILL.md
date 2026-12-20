@@ -1,6 +1,6 @@
 ---
 name: modernize
-description: Use when asked to rebase an old PR, bring one up to date, or "modernize" it. Checks whether the PR's idea still belongs on the current base, picks MODERNIZE, REWORK or CLOSE, and rebases with --force-with-lease only for MODERNIZE. Not for finishing someone else's PR; use takeover.
+description: Use when asked to rebase or modernize an old PR. Decides MODERNIZE, REWORK or CLOSE on the current base, and rebases only for MODERNIZE. Not for finishing someone else's PR; use takeover.
 argument-hint: "PR number or URL"
 ---
 

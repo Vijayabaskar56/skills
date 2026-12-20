@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: Use when the user asks to file, open or create a pull request. Writes a short title and a description that leads with the problem, attaches before and after evidence through `fleet upload-file`, and opens a real PR. Not for watching a PR through CI and review; use babysit-pr.
+description: Use when asked to file, open or create a PR. Writes a short title and problem-first description, attaches before/after evidence, and opens a real PR. Not for watching CI; use babysit-pr.
 ---
 
 # File PR

@@ -1,6 +1,6 @@
 ---
 name: perf-review
-description: Use when a React or React Native (Expo) app got laggy, janky or slow after a change or a new build, or when asked to review a branch, commit range or two builds for performance regressions. Fans out read-only agents per area, verifies the top findings and returns a ranked, file-cited list of likely causes with fixes. Not for profiling (use argent-react-native-profiler), fixing the code, or general review (use code-review).
+description: Use when a React or React Native (Expo) app got laggy, janky or slow after a change or build, or to review a branch, commit range or two builds for performance regressions. Returns ranked, file-cited causes and fixes. Not for profiling (use argent-react-native-profiler) or general review (use code-review).
 argument-hint: "range: a branch, BASE..HEAD, two build tags, or 'last build'"
 ---
 

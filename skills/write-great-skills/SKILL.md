@@ -1,6 +1,6 @@
 ---
 name: write-great-skills
-description: Use when writing a new agent skill, restructuring one that is long or unreliable, or reviewing a SKILL.md before it ships. Covers when to write a skill, file layout, splitting a shared core from project config, a setup check for tools and MCP servers, scripts for checks the agent must not skip, safe reruns, questions, claim checks, and a lint script. Not for measuring a skill's trigger rate with evals; use skill-creator.
+description: Use when writing, restructuring or reviewing an agent skill or SKILL.md. Covers file layout, description and trigger rules, setup checks, scripts for must-do checks, safe reruns and lint. Not for measuring trigger rates; use skill-creator.
 argument-hint: "skill to write or path of a skill to restructure"
 ---
 

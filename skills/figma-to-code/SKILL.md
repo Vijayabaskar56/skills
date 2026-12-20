@@ -1,6 +1,6 @@
 ---
 name: figma-to-code
-description: Use when given a Figma link, node or the user's current Figma selection to build in React or React Native, when a screen or control "doesn't match", "looks off" or is "still wrong" against the design, or for a typography, shadow, blur, gradient or colour pass, even without a link. Builds pixel-accurate UI from authored Figma values, verified on a simulator (argent) or in a browser (agent-browser). Not for editing the Figma file; use figma-use.
+description: Use when given a Figma link, node or current selection to build in React or React Native, when a screen 'doesn't match', 'looks off' or is 'still wrong' against the design, or for a typography, shadow, gradient or colour pass, even without a link. Not for editing Figma files; use figma-use.
 argument-hint: "Figma link or node id, or the element that does not match"
 ---
 

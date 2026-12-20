@@ -1,6 +1,6 @@
 ---
 name: device-shots
-description: Use when asked for a device mockup shot, a product shot on a 3D MacBook, iPhone, iPad, display or Android device, or to put a real recording of an app, site or extension on a 3D device. Downloads licensed Blender models, records the product running, retimes the take to the shot's beats, mounts it on the screen through Baku and renders a moving-camera clip. Not for storyboards; use storyboard-launch-film.
+description: Use when asked for a device mockup or product shot on a 3D MacBook, iPhone, iPad or Android device, or a real app recording on one. Renders a moving-camera clip. Not for storyboards; use storyboard-launch-film.
 argument-hint: "<device> <flow to record> [beats]"
 ---
 

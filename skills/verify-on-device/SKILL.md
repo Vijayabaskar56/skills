@@ -1,6 +1,6 @@
 ---
 name: verify-on-device
-description: Use when a change alters what a React Native app renders, or when asked to check, test or QA a screen on a simulator or emulator. Verifies it with argent - reuse or write a saved flow, drive the app by deep link when no flow reaches it, read recordings with ffmpeg, and clean up media. Not for a saved regression test from acceptance criteria; use argent-qa-e2e.
+description: Use when a change alters what a React Native app renders, or to QA a screen on a simulator or emulator. Uses argent flows or deep links, reads recordings with ffmpeg, and cleans up. Not for saved e2e tests; use argent-qa-e2e.
 argument-hint: "screen or area to verify, e.g. settings profile section"
 ---
 

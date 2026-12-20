@@ -1,6 +1,6 @@
 ---
 name: council
-description: Use when the user says "council". Gets read-only review or feedback from three strong models on three different providers, in parallel, fixes what they agree on and loops until they are satisfied. Not for a one-model review loop; use sol-loop or smart-review.
+description: Use when the user says 'council'. Gets read-only review from three strong models on different providers, fixes what they agree on, and loops. Not for one-model review; use sol-loop.
 ---
 
 # Council

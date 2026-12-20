@@ -1,6 +1,6 @@
 ---
 name: agent-display
-description: Use when a task needs a headed browser or a GUI app on a Linux host with agent-display, such as a site that blocks headless Chrome, a visual check, a login the user watches, or desktop automation. Brings up a virtual display only for the task, attaches drivers to one headed Chromium over DevTools :9222, and stops what it started. Not for headless scraping, tests or screenshots; run headless Chrome or Playwright directly.
+description: Use when a headed browser or GUI app is needed on a Linux host with agent-display - a site that blocks headless Chrome, a visual check, a login the user watches, or desktop automation. Brings up a temporary virtual display and drives one Chromium. Not for headless scraping, tests or screenshots; run headless Chrome or Playwright directly.
 argument-hint: "url or task needing a headed browser"
 ---
 

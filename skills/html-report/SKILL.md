@@ -1,6 +1,6 @@
 ---
 name: html-report
-description: Use when asked to write, rewrite or update a client-facing or cross-team report (API inventory, backend asks, audit, status report, "what is hardcoded") that a non-engineer or an agent will read. Builds one progressive-disclosure table with a three-emoji status column, plain third-person prose, the shared vbg stylesheet and a Markdown mirror. Not for a general Artifact page or slide deck; use artifact-design.
+description: Use when asked to write, rewrite or update a client-facing or cross-team report (API inventory, backend asks, audit, status, 'what is hardcoded') for a non-engineer or agent reader. Builds one progressive-disclosure table with plain prose and a Markdown mirror. Not for slides or artifacts; use artifact-design.
 argument-hint: "report topic, or the slug of a page to update"
 ---
 

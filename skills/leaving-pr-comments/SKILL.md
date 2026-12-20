@@ -1,6 +1,6 @@
 ---
 name: leaving-pr-comments
-description: Use whenever you post a comment, review or reply on GitHub for the user. Keeps it direct and grounded, checks it for secrets, and confirms GitHub returned its URL. Not for PR descriptions or commit messages; use file-pr.
+description: Use whenever posting a GitHub comment, review or reply for the user. Keeps it direct and grounded, checks for secrets, and confirms the URL. Not for PR descriptions or commit messages; use file-pr.
 ---
 
 # Leaving PR Comments
