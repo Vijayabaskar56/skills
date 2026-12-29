@@ -8,8 +8,8 @@ Agent skills by Vijayabaskar, for Claude Code, Codex, OpenCode and any agent
 | `agent-display` | A headed browser or GUI app on a Linux host on demand, on a virtual display that stops after the task |
 | `babysit-pr` | Watching a PR through CI and review bots with one watcher, and fixing the real findings |
 | `brain` | Shared memory across agents: the Executor brain skill and its brief, context and remember rules |
-| `btca` | Answering "how does library X work" from cloned source in `~/work/references` |
 | `council` | Read-only review from three models on three providers, looped until they agree |
+| `deep-research` | Researching a question with parallel workers on disjoint lenses, an optional entropy-seeded wave for rare sources, and one strong pass that checks every claim |
 | `device-shots` | Putting a real recording of an app, site or extension on a 3D device in Blender: licensed models, takes retimed to beats, Baku renders with a moving camera |
 | `figma-to-code` | Building pixel-accurate React or React Native UI from a Figma node |
 | `file-pr` | Filing a short, problem-first PR with before and after evidence from `fleet upload-file` |
@@ -26,6 +26,8 @@ Agent skills by Vijayabaskar, for Claude Code, Codex, OpenCode and any agent
 | `png-sequence-animation` | Splitting a photo into PNG layers that swing or move on their own, with shadows and reflections that follow the parts |
 | `ship-builds` | iOS TestFlight and Android builds for testers, built locally or on EAS |
 | `sol-loop` | A GPT Sol review loop with a round budget and a findings ledger |
+| `storyboard-launch-film` | Storyboarding a launch film or product video as timed boards built from a real cast and real product pixels |
+| `swarm` | Running parallel agents sized to the machine: slices or races, a memory gate for heavy jobs, verdicts checked against raw output |
 | `takeover` | Finishing someone else's PR, branch or thread while keeping their credit |
 | `verify-on-device` | Checking a React Native change on a simulator with argent |
 | `write-great-skills` | Writing, restructuring and linting agent skills |
