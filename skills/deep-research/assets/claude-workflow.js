@@ -1,7 +1,7 @@
 export const meta = {
-  name: 'deep-swarm',
+  name: 'deep-research',
   description: 'Cheap parallel workers on disjoint tracks, then one strong pass over every raw report',
-  whenToUse: 'Run by the deep-swarm skill in Claude Code; pass args as described at the top of the script',
+  whenToUse: 'Run by the deep-research skill in Claude Code; pass args as described at the top of the script',
   phases: [
     { title: 'Workers', detail: 'one cheap agent per track, each writes workers/worker-<name>.md' },
     { title: 'Strong pass', detail: 'bundle every report, check claims against source, write synthesis.md' },
@@ -10,7 +10,7 @@ export const meta = {
 
 // args: {
 //   runDir: absolute run directory from new-run.sh,
-//   scriptsDir: absolute path to deep-swarm/scripts,
+//   scriptsDir: absolute path to deep-research/scripts,
 //   question: string,
 //   sources: string (paths or URLs the agents may read),
 //   tracks: [{ name, lens, brief }],

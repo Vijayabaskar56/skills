@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Usage: build.py --body body.html --md source.md --title "Page Name" --out <outDir>/<slug>/index.html
-                [--allow-direct-address REASON]
+                [--markers status|severity] [--keep keep.txt] [--allow-direct-address REASON]
 
 Validates a report body (from <body> to </body>, started from assets/template-body.html) and its
 Markdown mirror, then writes one self-contained page: the vbg stylesheet, fonts, page CSS,
@@ -48,12 +48,16 @@ html, body { margin: 0; background: transparent; }
 .vbg-custom-detail table { width: 100%; }
 .vbg-custom-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { .vbg-custom-toggle span[aria-hidden] { transition: none; } }
+/* Paper has no toggles, so a printed page or PDF shows every detail. */
+@media print {
+  .vbg-custom-detail[hidden] { display: table-row !important; }
+  .vbg-custom-actions, .vbg-custom-toggle { display: none; }
+}
 """
 
 DISCLOSURE_JS = """
 (function () {
-  var table = document.getElementById("inventory");
-  if (!table) return;
+  var rows = document.querySelectorAll(".vbg-custom-row");
   function setOpen(row, open) {
     var detail = document.getElementById(row.getAttribute("data-detail"));
     var btn = row.querySelector(".vbg-custom-toggle");
@@ -63,19 +67,17 @@ DISCLOSURE_JS = """
     row.classList.toggle("is-open", open);
   }
   function isOpen(row) { return row.querySelector(".vbg-custom-toggle").getAttribute("aria-expanded") === "true"; }
-  table.addEventListener("click", function (e) {
-    if (e.target.closest("a")) return;
-    var row = e.target.closest(".vbg-custom-row");
-    if (row) setOpen(row, !isOpen(row));
+  rows.forEach(function (row) {
+    row.addEventListener("click", function (e) { if (!e.target.closest("a")) setOpen(row, !isOpen(row)); });
   });
-  function all(open) { table.querySelectorAll(".vbg-custom-row").forEach(function (r) { setOpen(r, open); }); }
+  function all(open) { rows.forEach(function (row) { setOpen(row, open); }); }
   var ex = document.getElementById("expand-all"), co = document.getElementById("collapse-all");
   if (ex) ex.addEventListener("click", function () { all(true); });
   if (co) co.addEventListener("click", function () { all(false); });
   function openHash() {
     var id = location.hash.slice(1);
     if (!id) return;
-    var row = table.querySelector('.vbg-custom-row[data-detail="' + id + '"]');
+    var row = document.querySelector('.vbg-custom-row[data-detail="' + id + '"]');
     if (row) { setOpen(row, true); row.scrollIntoView({ block: "start" }); }
   }
   openHash();
@@ -119,8 +121,12 @@ THEME_JS = """
 """
 
 
-STATUS = {"\u2705": "Yes", "\u26a0": "Partly", "\u274c": "No"}
-STATUS_LIST = "\u2705 \u26a0\ufe0f \u274c"
+# Each page uses one set. Status labels are hidden text beside the emoji; severity labels are visible,
+# because a coloured dot alone says nothing to a reader who cannot tell the colours apart.
+MARKER_SETS = {
+    "status": {"\u2705": "Yes", "\u26a0": "Partly", "\u274c": "No"},
+    "severity": {"\U0001f534": "High", "\U0001f7e1": "Medium", "\u26aa": "Low"},
+}
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u231A\u231B\u23E9-\u23FA]")
 PLACEHOLDERS = ["CLIENT", "PRODUCT", "MEANING", "KIND", "D MONTH YYYY", "STATUS COLUMN NAME",
                 "WHAT THE PAGE IS", "ITEM NAME", "One-sentence claim", "Closing note heading", "example-row"]
@@ -133,8 +139,11 @@ SECTION_REF = re.compile(r"\b(?:section|part|chapter)\s+[0-9]+[a-z]?\b", re.I)
 NUMBERED_HEADING = re.compile(r"<h[1-6]\b[^>]*>\s*(?:<[^>]+>\s*)*[0-9]+[.)]\s")
 CAPS_IDENT = re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]*[A-Z0-9]\b")
 MONO = re.compile(r'<(\w+)\b[^>]*\bclass="[^"]*\b(?:vbg-mono|vbg-custom-code)\b[^"]*"[^>]*>.*?</\1>', re.S)
+TABLE = re.compile(r'<table\b([^>]*\bclass="[^"]*\bvbg-custom-disclosure\b[^"]*"[^>]*)>')
 SUMMARY_ROW = re.compile(r'<tr\b([^>]*\bclass="[^"]*\bvbg-custom-row\b[^"]*"[^>]*)>(.*?)</tr>', re.S)
 DETAIL_ROW = re.compile(r'<tr\b([^>]*\bclass="[^"]*\bvbg-custom-detail\b[^"]*"[^>]*)>\s*<td\b([^>]*)>', re.S)
+FIRST_HEADER = re.compile(r"<th\b[^>]*>")
+FIRST_CELL = re.compile(r'\s*<td\b[^>]*>\s*<button\b[^>]*\bclass="[^"]*\bvbg-custom-toggle\b[^"]*"[^>]*>.*?</button>\s*</td>', re.S)
 STATUS_CELL = re.compile(r'<td\b[^>]*\bclass="[^"]*\bvbg-custom-status\b[^"]*"[^>]*>(.*?)</td>', re.S)
 
 
@@ -152,16 +161,30 @@ def visible_text(fragment):
     return html.unescape(re.sub(r"<[^>]+>", " ", fragment))
 
 
-def status_marks(text):
-    return [c for c in EMOJI.findall(text) if c in STATUS]
+def comparable(text):
+    """Text with whitespace, Markdown emphasis and quote style removed, so a sentence matches in both files."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = text.replace("\u201c", '"').replace("\u201d", '"').replace("\u2018", "'").replace("\u2019", "'")
+    return re.sub(r"[\s*`]+", "", text)
 
 
-def markdown_statuses(md, problems):
+def missing_sentences(keep, body, md):
+    """Problems for each line of keep.txt that the page or the mirror no longer states."""
+    texts = (("body", comparable(visible_text(body))), ("source.md", comparable(md)))
+    problems = []
+    for sentence in filter(None, (line.strip() for line in keep.splitlines())):
+        where = [name for name, text in texts if comparable(sentence) not in text]
+        if where:
+            problems.append("must-keep sentence missing from %s: %s" % (" and ".join(where), sentence))
+    return problems
+
+
+def markdown_statuses(md, markers, problems):
     statuses = []
     for number, line in enumerate(md.splitlines(), 1):
         if not line.lstrip().startswith("|"):
             continue
-        marks = status_marks(line)
+        marks = [c for c in EMOJI.findall(line) if c in markers]
         if len(marks) > 1:
             problems.append("source.md line %d has %d status emoji; an item row carries one" % (number, len(marks)))
         if marks:
@@ -169,9 +192,11 @@ def markdown_statuses(md, problems):
     return statuses
 
 
-def validate(body, md, head_css):
+def validate(body, md, head_css, marker_set):
     """Returns (problems, rows, checked_date)."""
     problems = []
+    markers = MARKER_SETS[marker_set]
+    marker_list = " ".join(markers).replace("\u26a0", "\u26a0\ufe0f")
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     body = re.sub(r"<script\b.*?</script>", "", body, flags=re.S)
 
@@ -201,43 +226,67 @@ def validate(body, md, head_css):
         if opened != closed:
             problems.append("<%s> opened %d closed %d" % (tag, opened, closed))
 
-    head = re.search(r'<table\b[^>]*\bid="inventory"[^>]*>(.*?)</thead>', body, re.S)
-    columns = len(re.findall(r"<th\b", head.group(1))) if head else 0
-    if not head:
-        problems.append('no <table id="inventory"> with a <thead>')
+    ids = set(re.findall(r'(?<![\w-])id="([^"]+)"', body))
+    tables = []
+    for table in TABLE.finditer(body):
+        head = re.compile(r"\s*<thead\b.*?</thead>", re.S).match(body, table.end())
+        if head:
+            tables.append((table.start(), len(re.findall(r"<th\b", head.group(0)))))
+            first = FIRST_HEADER.search(head.group(0))
+            if not first or "vbg-custom-toggle-col" not in first.group(0):
+                problems.append("a table's first column is not the toggle column (vbg-custom-toggle-col)")
+        else:
+            problems.append("a vbg-custom-disclosure table has no <thead>")
+    table_attrs = TABLE.findall(body)
+    if not table_attrs:
+        problems.append('no <table class="vbg-custom-disclosure"> with a <thead>')
+    elif len(table_attrs) > 1 and any(attr(a, "aria-labelledby") not in ids for a in table_attrs):
+        problems.append("a page with several tables needs a heading for each; point the table's aria-labelledby at its id")
+
+    def columns_at(position):
+        return next((columns for start, columns in reversed(tables) if start < position), None)
 
     rows, statuses = [], []
-    for attrs, inner in SUMMARY_ROW.findall(body):
+    for match in SUMMARY_ROW.finditer(body):
+        attrs, inner = match.groups()
+        columns = columns_at(match.start())
         slug = attr(attrs, "data-detail")
         if not slug:
             problems.append("a summary row has no data-detail")
             continue
         rows.append(slug)
         cells = len(re.findall(r"<td\b", inner))
-        if head and cells != columns:
+        if columns and cells != columns:
             problems.append("row %s has %d cells; the table has %d columns" % (slug, cells, columns))
+        if not FIRST_CELL.match(inner):
+            problems.append("row %s first cell must hold the toggle button and nothing else" % slug)
         cell = STATUS_CELL.search(inner)
         if not cell:
             problems.append("row %s has no vbg-custom-status cell" % slug)
             continue
         text = visible_text(cell.group(1))
         marks = EMOJI.findall(text)
-        if len(marks) != 1 or marks[0] not in STATUS:
-            problems.append("row %s status cell holds %s; use exactly one of %s" % (slug, marks or "no emoji", STATUS_LIST))
+        if len(marks) != 1 or marks[0] not in markers:
+            problems.append("row %s status cell holds %s; use exactly one of %s (--markers %s)"
+                            % (slug, marks or "no emoji", marker_list, marker_set))
             continue
         statuses.append(marks[0])
         label = re.sub(r"\s+", " ", EMOJI.sub("", text).replace("\ufe0f", "")).strip()
-        if label != STATUS[marks[0]]:
-            problems.append("row %s hidden label is '%s'; %s needs '%s'" % (slug, label, marks[0], STATUS[marks[0]]))
+        if label != markers[marks[0]]:
+            problems.append("row %s label is '%s'; %s needs '%s'" % (slug, label, marks[0], markers[marks[0]]))
+        if marker_set == "severity" and "vbg-visually-hidden" in cell.group(1):
+            problems.append("row %s hides its severity word; show it beside the marker" % slug)
 
     details = []
-    for tr_attrs, td_attrs in DETAIL_ROW.findall(body):
+    for match in DETAIL_ROW.finditer(body):
+        tr_attrs, td_attrs = match.groups()
+        columns = columns_at(match.start())
         slug = attr(tr_attrs, "id")
         details.append(slug)
         if not has_flag(tr_attrs, "hidden"):
             problems.append("detail row %s is not hidden" % slug)
         colspan = attr(td_attrs, "colspan")
-        if head and colspan != str(columns):
+        if columns and colspan != str(columns):
             problems.append("detail row %s has colspan %s; the table has %d columns" % (slug, colspan, columns))
     if set(rows) != set(details):
         problems.append("row/detail id mismatch: %s" % sorted(set(rows) ^ {d for d in details if d}))
@@ -247,15 +296,14 @@ def validate(body, md, head_css):
         problems.append("duplicate data-detail ids")
 
     anchors = set(re.findall(r'href="#([^"]+)"', body))
-    ids = set(re.findall(r'(?<![\w-])id="([^"]+)"', body))
     dangling = sorted(anchors - ids - set(rows))
     if dangling:
         problems.append("anchors with no target: %s" % dangling)
 
     page_text = visible_text(body)
-    others = sorted({c for c in EMOJI.findall(page_text + md) if c not in STATUS})
+    others = sorted({c for c in EMOJI.findall(page_text + md) if c not in markers})
     if others:
-        problems.append("emoji other than %s: %s; never a fourth status or a decoration" % (STATUS_LIST, others))
+        problems.append("emoji other than %s: %s; never a fourth marker or a decoration" % (marker_list, others))
 
     prose = QUOTED.sub("", visible_text(MONO.sub(" ", body)))
     direct = [w for w in DIRECT.findall(prose) if w != "US"]
@@ -271,7 +319,7 @@ def validate(body, md, head_css):
     if caps:
         problems.append("identifiers %s outside <code class=\"vbg-mono\">; describe what the reader sees" % caps)
 
-    md_statuses = markdown_statuses(md, problems)
+    md_statuses = markdown_statuses(md, markers, problems)
     if len(md_statuses) != len(rows):
         problems.append("source.md has %d item rows (table lines with a status emoji); the body has %d"
                         % (len(md_statuses), len(rows)))
@@ -299,6 +347,10 @@ def main():
     ap.add_argument("--md", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--markers", choices=sorted(MARKER_SETS), default="status",
+                    help="the page's one marker set (default: status)")
+    ap.add_argument("--keep", metavar="FILE",
+                    help="fail when a sentence in FILE (one per line) is missing from the body or source.md")
     ap.add_argument("--allow-direct-address", metavar="REASON",
                     help="skip only the third-person check, for a page that quotes the reader; the reason is printed")
     a = ap.parse_args()
@@ -317,7 +369,9 @@ def main():
     inner = body[len("<body>"):-len("</body>")]
 
     head_css = bundle + PAGE_CSS
-    problems, rows, checked = validate(inner, md_raw, head_css)
+    problems, rows, checked = validate(inner, md_raw, head_css, a.markers)
+    if a.keep:
+        problems += missing_sentences(read(a.keep), inner, md_raw)
     if a.allow_direct_address:
         problems = [p for p in problems if not p.startswith("direct address")]
         print("direct-address check skipped: %s" % a.allow_direct_address.strip())

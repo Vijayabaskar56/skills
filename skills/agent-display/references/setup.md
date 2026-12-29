@@ -4,11 +4,14 @@ Ask the user before installing anything.
 
 ## Packages
 
+System packages need admin rights, so the user installs these. Give them the names for their
+distribution, wait until they say it is done, then rerun `scripts/doctor.sh`.
+
 | Need | Arch / Omarchy | Debian / Ubuntu |
 | --- | --- | --- |
-| Virtual display | `sudo pacman -S xorg-server-xvfb` | `sudo apt install xvfb` |
-| Watching over VNC (optional) | `sudo pacman -S tigervnc` | `sudo apt install tigervnc-standalone-server` |
-| Browser | `sudo pacman -S chromium` | `sudo apt install chromium` |
+| Virtual display | `xorg-server-xvfb` | `xvfb` |
+| Watching over VNC (optional) | `tigervnc` | `tigervnc-standalone-server` |
+| Browser | `chromium` | `chromium` |
 
 ## The command
 

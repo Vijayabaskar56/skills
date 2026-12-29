@@ -2,6 +2,7 @@
   "outDir": "docs/artifacts",
   "client": "CLIENT",
   "product": "PRODUCT",
+  "model": "codex high",
   "siblingUrls": {
     "backend-asks": "https://backend-asks.example.com/"
   },

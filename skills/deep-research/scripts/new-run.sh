@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: new-run.sh <slug> [baseDir]
-# Creates <baseDir>/artifacts/deep-swarm/<YYYY-MM-DD>-<slug>/ with workers/, scouts/ and spikes/,
+# Creates <baseDir>/artifacts/deep-research/<YYYY-MM-DD>-<slug>/ with workers/, scouts/ and spikes/,
 # or reuses today's directory for the same slug. Prints the run directory on the first line, then,
 # on reuse, the finished worker reports and the other files a previous run left there.
 # baseDir defaults to the current directory.
@@ -11,7 +11,7 @@ base="${2:-$PWD}"
 printf '%s' "$slug" | grep -qE '^[a-z0-9][a-z0-9-]{0,60}$' ||
   { echo "error slug must be lowercase letters, digits and hyphens" >&2; exit 2; }
 
-run="$base/artifacts/deep-swarm/$(date +%Y-%m-%d)-$slug"
+run="$base/artifacts/deep-research/$(date +%Y-%m-%d)-$slug"
 mkdir -p "$run/workers" "$run/scouts" "$run/spikes"
 echo "$run"
 

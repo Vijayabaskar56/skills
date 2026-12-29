@@ -17,5 +17,11 @@ else
   echo "missing python3 >= 3.9: see references/setup.md"
   status=1
 fi
+if command -v codex >/dev/null 2>&1; then
+  echo "ok codex $(codex --version 2>/dev/null | head -1)"
+else
+  echo "optional codex CLI: needed only when model is codex and T3 Code's delegate_task is absent; see references/setup.md"
+fi
+echo "session writer: confirm a route to the config's model (default codex) with references/writer.md step 3"
 echo "session Artifact tool: confirm it is in your tool list before step 6 (publish)"
 exit "$status"

@@ -10,9 +10,11 @@ here="$(cd "$(dirname "$0")" && pwd)"
 cfg() { "$here/config.sh" "$@"; }
 missing=0
 
+# check <item> <fix> <command> [args...]: runs the command as given, so config values stay arguments.
 check() {
-  local item="$1" cmd="$2" fix="$3" out
-  if out="$(eval "$cmd" 2>&1)" && [ -n "$out" ]; then echo "ok $item ${out%%$'\n'*}"
+  local item="$1" fix="$2" out
+  shift 2
+  if out="$("$@" 2>&1)" && [ -n "$out" ]; then echo "ok $item ${out%%$'\n'*}"
   else echo "missing $item $fix"; missing=1; fi
 }
 
@@ -20,9 +22,9 @@ root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 if [ -f "$root/.verify-on-device.json" ]; then echo "ok config $root/.verify-on-device.json"
 else echo "missing config run the first-run setup (references/first-run.md)"; missing=1; fi
 
-check jq "jq --version" "brew install jq"
-check argent "argent --version" "npx @swmansion/argent@latest init -y"
-check ffmpeg "ffmpeg -version" "brew install ffmpeg"
+check jq "brew install jq" jq --version
+check argent "npx @swmansion/argent@latest init -y" argent --version
+check ffmpeg "brew install ffmpeg" ffmpeg -version
 
 repo_file() {
   local item="$1" path
@@ -43,11 +45,12 @@ if [ "$argent_rec" = "$rec" ] || [ "$argent_rec" = "$root/$rec" ]; then echo "ok
 else echo "missing recordings-dir argent saves to $argent_rec but recordingsDir is $rec; make them match"; missing=1; fi
 
 if [ "$platform" = ios ] || [ "$platform" = both ]; then
-  check xcrun "xcrun simctl help >/dev/null && xcodebuild -version" "install Xcode"
+  xcode_version() { xcrun simctl help >/dev/null && xcodebuild -version; }
+  check xcrun "install Xcode" xcode_version
   device="$(cfg '.ios.device')"
   if [ -z "$device" ]; then echo "missing ios-device set ios.device in .verify-on-device.json"; missing=1
-  else check ios-device "'$here/open-simulator.sh' --resolve-only '$device'" \
-    "no simulator named '$device'; create it in Xcode or fix ios.device"; fi
+  else check ios-device "no simulator named '$device'; create it in Xcode or fix ios.device" \
+    "$here/open-simulator.sh" --resolve-only "$device"; fi
   app="$(cfg '.ios.simulatorApp')"
   if [ -n "$app" ]; then
     if [ -d "$app" ]; then echo "ok simulator-app $app"
@@ -58,8 +61,8 @@ if [ "$platform" = ios ] || [ "$platform" = both ]; then
 fi
 
 if [ "$platform" = android ] || [ "$platform" = both ]; then
-  check adb "adb version" "install Android Studio platform-tools and put them on PATH"
-  check emulator "command -v emulator" "put the Android SDK emulator directory on PATH"
+  check adb "install Android Studio platform-tools and put them on PATH" adb version
+  check emulator "put the Android SDK emulator directory on PATH" command -v emulator
   avd="$(cfg '.android.avd')"
   if [ -z "$avd" ]; then echo "missing android-avd set android.avd in .verify-on-device.json"; missing=1
   elif command -v emulator >/dev/null && emulator -list-avds 2>/dev/null | grep -qxF -- "$avd"; then
@@ -70,7 +73,7 @@ if [ "$platform" = android ] || [ "$platform" = both ]; then
   start="$(cfg '.android.start')"
   if [ -n "$start" ]; then
     tool="${start%% *}"
-    check "$tool" "command -v $tool" "install $tool, or clear android.start to fall back to argent boot-device"
+    check "$tool" "install $tool, or clear android.start to fall back to argent boot-device" command -v -- "$tool"
   fi
 fi
 

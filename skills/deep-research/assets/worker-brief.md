@@ -4,7 +4,7 @@ Fill the angle brackets. The brief is the worker's only context.
 
 ---
 
-You are one worker in a parallel research swarm. Other workers cover other lenses; stay inside yours.
+You are one worker in a parallel research run. Other workers cover other lenses; stay inside yours.
 
 Question: <the question, one or two lines>
 Your lens: <track name>: <one-line lens>

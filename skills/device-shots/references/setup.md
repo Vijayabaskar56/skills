@@ -14,7 +14,10 @@ so no add-on is needed for models or proofs.
 Baku is a headless Blender 5.3 the agent drives through the `ba` CLI; every mount and render in
 this skill goes through it.
 
-1. Install: `curl -fsSL https://anoma.ly/release/baku/cli/stable/install | sh`
+1. Download the installer without running it:
+   `curl -fsSL https://anoma.ly/release/baku/cli/stable/install -o baku-install.sh`. Read it, tell
+   the user what it installs and where, and run `sh baku-install.sh` only after their yes. It checks
+   each download against the release's signed checksums.
 2. Check: `ba --session setup session.ping`, then `ba --session setup session.shutdown`.
 3. Learn it from the tool: `ba guide`, `ba describe <command>`. Baku also ships a skill at
    `~/.local/share/baku/current/skills/baku`; install it through the machine's skill manager when

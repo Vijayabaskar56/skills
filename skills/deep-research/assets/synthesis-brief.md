@@ -4,7 +4,7 @@ Fill the angle brackets. Give this to one agent on the strong model.
 
 ---
 
-You are the single strong pass in a research swarm. Cheap workers each covered one lens. Their
+You are the single strong pass in a research run. Cheap workers each covered one lens. Their
 claims are not trusted until you check them.
 
 Question: <the question>

@@ -1,0 +1,19 @@
+# Default channels for an entropy wave. Copy to the run directory and edit for the topic:
+# replace generic entries with the topic's own trackers, lists and communities.
+# One channel per line.
+Project mailing-list archives (pipermail, Google Groups, mailman) for the tools involved; browse threads by month, not only search.
+Bug and issue trackers of the tools involved (GitHub issues, Jira, YouTrack, Bugzilla, Google issue tracker); follow linked commits and duplicates.
+Commit messages and code review comments in the tools' source repositories (git log --grep on GitHub, Gerrit reviews).
+Independent small-web search engines only: marginalia-search.com, mojeek.com, wiby.me; look for personal blogs of the engineers who wrote the tools.
+Academic fulltext: scholar.archive.org, arxiv.org, dl.acm.org, and Google Scholar 'Cited by' chains; only papers.
+Theses: university repositories, OATD.org, DART-Europe, and filetype:pdf (thesis OR dissertation).
+Conference slides and talk transcripts: speakerdeck.com, slideshare.net, conference archives and low-view YouTube talks.
+The Wayback Machine: dead blogs, old project sites and forums, via web.archive.org CDX listings (web.archive.org/web/*/DOMAIN/*).
+Japanese developer community, searching in Japanese: Qiita, Zenn and company tech blogs.
+Chinese developer community, searching in Chinese: Zhihu, juejin.cn, CSDN and large-company tech blogs.
+Russian developer community, searching in Russian: habr.com and company engineering blogs.
+Korean developer community, searching in Korean: Naver D2, Kakao and Toss tech blogs.
+Practitioner comment threads with numbers: hn.algolia.com (comments, not stories), lobste.rs, old Reddit comment threads.
+GitHub code search for real configurations and benchmark result files in large open-source projects.
+Vendor and specialist engineering blogs from the companies that build or tune the tools.
+Patents and white papers: patents.google.com and vendor white papers.
