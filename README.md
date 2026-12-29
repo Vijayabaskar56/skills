@@ -7,6 +7,7 @@ Agent skills by Vijayabaskar, for Claude Code, Codex, OpenCode and any agent
 | --- | --- |
 | `agent-display` | A headed browser or GUI app on a Linux host on demand, on a virtual display that stops after the task |
 | `babysit-pr` | Watching a PR through CI and review bots with one watcher, and fixing the real findings |
+| `blood-browser` | A headless browser for screenshots, page reading and Playwright flows in a fraction of Chromium's memory, with a pixel check against Chromium before sign-off |
 | `brain` | Shared memory across agents: the Executor brain skill and its brief, context and remember rules |
 | `council` | Read-only review from three models on three providers, looped until they agree |
 | `deep-research` | Researching a question with parallel workers on disjoint lenses, an optional entropy-seeded wave for rare sources, and one strong pass that checks every claim |
@@ -25,6 +26,7 @@ Agent skills by Vijayabaskar, for Claude Code, Codex, OpenCode and any agent
 | `perf-review` | Ranking the likely causes of a React or React Native performance regression |
 | `png-sequence-animation` | Splitting a photo into PNG layers that swing or move on their own, with shadows and reflections that follow the parts |
 | `ship-builds` | iOS TestFlight and Android builds for testers, built locally or on EAS |
+| `smart-review` | Reviewing the current diff with judges, finders and verifiers scaled to its size and risk |
 | `sol-loop` | A GPT Sol review loop with a round budget and a findings ledger |
 | `storyboard-launch-film` | Storyboarding a launch film or product video as timed boards built from a real cast and real product pixels |
 | `swarm` | Running parallel agents sized to the machine: slices or races, a memory gate for heavy jobs, verdicts checked against raw output |
