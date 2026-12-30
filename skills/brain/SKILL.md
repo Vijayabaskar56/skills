@@ -19,12 +19,15 @@ rules below hold on their own.
 
 ## Hard rules
 
-- Call `brief` before work that changes files, state or plans.
+- Call `brief` with `project` set to the working directory before work that changes files, state
+  or plans, and read only its `text`.
 - Call `context` before answering about a person, project, org or tool.
-- Call `remember` before the final reply, once per durable decision, preference, lesson or
-  commitment, as one self-contained sentence with names and dates.
+- Call `remember` only for what the repo, git, a PR or AGENTS.md can't hold: a decision and its
+  reason, a stated preference, or a costly lesson, as one self-contained sentence with names and
+  dates. Most tasks save nothing.
 - Change a saved claim with `correct`, not a second claim.
-- Skip `brief` and `remember` for one-line questions, read-only lookups and delegated subagents.
+- Delegated agents and threads another agent launched skip `brief` and `remember`, as do one-line
+  questions and read-only lookups.
 - Never save secrets, credentials, raw private chat, or anyone's health, pay or private life.
 - The user's words and AGENTS.md win over a saved preference.
 
